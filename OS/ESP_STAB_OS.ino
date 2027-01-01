@@ -1,13 +1,20 @@
 #include "src/Core/Core.h"
 #include "src/SD/Storage.h"
 #include "src/Input/Input.h"
+#include "src/Display/Display.h"
 
 void setup() {
-  Serial.begin(115200);
+    Serial.begin(115200);
 
+    input_init();
+    display_init();
 }
 
 void loop() {
-  input_update();
-  delay(1000);
+    button_pressed();
+    joystick_direction();
+
+    display_loading();
+    BIOS_MENU();
+    menu();
 }
